@@ -1,0 +1,35 @@
+# code app.py
+
+from flask import Flask, render_template, request, jsonify
+
+from chat import get_response
+
+app = Flask(__name__)
+
+@app.get("/")
+def index_get():
+    return render_template("base.html")
+
+@app.post("/predict")
+def predict():
+    text = request.get_json().get("message")
+
+    # TODO : Check if text is valid
+
+    response = get_response(text)
+    message = {"answer": response}
+    return jsonify(message)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+
+# code footer di codeigniter untuk menampilkan tombol chatbot di semua halaman
+
+<footer class="bg-white text-dark text-center mb-3 py-3">
+    <div class="container">
+        <p class="mb-0">&copy; <?= date('Y'); ?> All Rights Reserved. Rin Design by UKPBJ Kota Tasikmalaya.</p>
+    </div>
+</footer>
+
+Bagaimana caranya menambahkan tombol chatbot tersebut di project codeigniter saya
